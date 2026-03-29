@@ -8,14 +8,20 @@
 import SwiftUI
 
 struct ContentView: View {
+    var artists = Artist.getArtists()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            List(artists) { artist in
+                NavigationLink(destination: ArtistView(artist: artist)) {
+                    Text(artist.name)
+                }
+                .listRowBackground(Color.yellow)
+            }
+            .navigationTitle(Text("Артисты"))
+            .scrollContentBackground(.hidden)
+            .background(Color.orange)
         }
-        .padding()
     }
 }
 
